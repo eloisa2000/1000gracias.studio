@@ -9,12 +9,14 @@ export const project = {
   fields: [
     {
       name: 'title',
+      group: 'inicio',
       title: 'Nombre',
       type: 'string',
       validation: (Rule) => Rule.required(),
     },
     {
       name: 'slug',
+      group: 'inicio',
       title: 'Slug',
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
@@ -22,20 +24,23 @@ export const project = {
     },
     {
       name: 'order',
+      group: 'inicio',
       title: 'Orden en la home',
       description: 'Número más chico = más arriba en la lista.',
       type: 'number',
       validation: (Rule) => Rule.required().integer().min(1),
     },
-    { name: 'year', title: 'Año', type: 'string' },
+    { name: 'year', group: 'inicio', title: 'Año', type: 'string' },
     {
       name: 'type',
+      group: 'inicio',
       title: 'Tipo de organización',
       description: 'Por ejemplo: Espacio cultural, Cooperativa, ONG.',
       type: 'string',
     },
     {
       name: 'hoverImage',
+      group: 'inicio',
       title: 'Imagen del escenario (hover)',
       description: 'La que reemplaza la imagen del hero al pasar por el proyecto. Vertical.',
       type: 'image',
@@ -45,6 +50,7 @@ export const project = {
     },
     {
       name: 'hoverVideo',
+      group: 'inicio',
       title: 'Video del escenario (hover)',
       description:
         'Si lo hay, reemplaza a la imagen del escenario al pasar por el proyecto. MP4 vertical, corto y en loop. Que pese menos de 3 MB: es lo que se descarga al pasar el mouse. La imagen de arriba se usa igual, como primer cuadro y para quien pide movimiento reducido.',
@@ -53,14 +59,17 @@ export const project = {
     },
     {
       name: 'coverImage',
+      group: 'inicio',
       title: 'Portada',
-      description: 'Miniatura para compartir y para futuras listas de proyectos.',
+      description:
+        'Apaisada. Es la miniatura del proyecto cuando aparece como «Siguiente proyecto» al final de un caso.',
       type: 'image',
       options: { hotspot: true },
       fields: [{ name: 'alt', title: 'Texto alternativo', type: 'string' }],
     },
     {
       name: 'excerpt',
+      group: 'inicio',
       title: 'Bajada',
       description: 'Dos o tres líneas de contexto.',
       type: 'text',
@@ -68,6 +77,7 @@ export const project = {
     },
     {
       name: 'tools',
+      group: 'inicio',
       title: 'Herramientas',
       type: 'array',
       of: [{ type: 'string' }],
@@ -75,11 +85,12 @@ export const project = {
     },
     {
       name: 'lema',
+      group: 'inicio',
       title: 'Frase corta',
       description: 'Lo que es, en pocas palabras. Va junto al nombre cuando el proyecto aparece como «Siguiente proyecto». Por ejemplo: Zapatillas hechas en Chile.',
       type: 'string',
     },
-    { name: 'liveUrl', title: 'Sitio publicado', type: 'url' },
+    { name: 'liveUrl', group: 'inicio', title: 'Sitio publicado', type: 'url' },
     {
       name: 'caso',
       title: 'Caso',
@@ -89,6 +100,7 @@ export const project = {
     },
     {
       name: 'credits',
+      group: 'inicio',
       title: 'Crédito de imágenes',
       type: 'string',
     },

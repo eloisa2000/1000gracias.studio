@@ -104,7 +104,11 @@ export async function getProyectos() {
   if (!datos || datos.length === 0) return conSiguiente(respaldo.proyectos);
 
   const proyectos = datos.map((p, i) => {
-    const escenario = imagenEscenario(p.hoverImage);
+    /* De póster va sin recortar: tiene que calzar con el primer cuadro del
+       video, o se nota el salto cuando arranca. */
+    const escenario = p.hoverVideo?.asset?.url
+      ? imagenCaso(p.hoverImage)
+      : imagenEscenario(p.hoverImage);
     return {
       id: p.id,
       title: p.title,

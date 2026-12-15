@@ -54,9 +54,9 @@ export function imagenCaso(source) {
   };
 }
 
-/** Miniatura cuadrada para futuras páginas de proyecto y para compartir. */
-export function imagenPortada(source, respaldo = null, ancho = 800) {
+/** Miniatura 2:1, la del «Siguiente proyecto» al final de un caso. */
+export function imagenPortada(source, respaldo = null, ancho = 960) {
   const b = urlFor(source);
   if (!b) return respaldo;
-  return b.width(ancho).height(ancho).fit('crop').auto('format').quality(78).url();
+  return b.width(ancho).height(ancho / 2).fit('crop').auto('format').quality(78).url();
 }
