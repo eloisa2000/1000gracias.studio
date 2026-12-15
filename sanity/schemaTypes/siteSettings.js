@@ -6,7 +6,7 @@ export const siteSettings = {
     {
       name: 'heroImage',
       title: 'Imagen del escenario (por defecto)',
-      description: 'La que se ve al cargar la home, antes de pasar por un proyecto. Vertical.',
+      description: 'La que se ve al cargar la home, antes de pasar por un proyecto. Vertical. Si queda vacía se usa la del tarot.',
       type: 'image',
       options: { hotspot: true },
       fields: [{ name: 'alt', title: 'Texto alternativo', type: 'string' }],
@@ -14,7 +14,7 @@ export const siteSettings = {
     {
       name: 'contactImage',
       title: 'Imagen del contacto',
-      description: 'La que va dentro de la forma festoneada, en el bloque rojo.',
+      description: 'La que va dentro de la forma festoneada, en el bloque rojo. Si queda vacía se usa la del perro.',
       type: 'image',
       options: { hotspot: true },
       fields: [{ name: 'alt', title: 'Texto alternativo', type: 'string' }],

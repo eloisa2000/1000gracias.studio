@@ -12,7 +12,9 @@ export const sanity = projectId
       projectId,
       dataset,
       apiVersion: '2025-01-01',
-      useCdn: true,
+      /* Sin CDN: el sitio se construye justo después de publicar en Sanity, y
+         la copia de la CDN puede ser todavía la anterior. */
+      useCdn: false,
       perspective: 'published',
     })
   : null;

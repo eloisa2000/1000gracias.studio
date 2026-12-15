@@ -58,8 +58,9 @@ con título y texto, cita). Cada imagen puede ser una imagen, un video o una
 captura larga que se desplaza sola. Un proyecto sin titular de caso no tiene
 página y sigue enlazando a su sitio publicado.
 
-Mientras no haya Sanity, el caso de Casona sale de `src/data/fallback.js`, con
-las imágenes en `public/img/casos/casona-compania/`.
+El caso de Casona también está en `src/data/fallback.js`, con las imágenes en
+`public/img/casos/casona-compania/`, por si Sanity no responde. Lo que se edita
+en Sanity no cambia esa copia.
 
 ```bash
 npm install
@@ -112,19 +113,27 @@ latino, sin llamadas a Google.
 
 ## Sanity
 
-El esquema está en `sanity/`. Para levantar el estudio:
+El contenido vive en el proyecto `mrblor3d` y se edita en
+[1000gracias.studio/admin](https://1000gracias.studio/admin), con la cuenta de
+Sanity. Solo entran las personas invitadas al proyecto.
+
+El editor está en `sanity/`, con su propio `package.json` para no cargar el
+sitio con React. `npm run build:todo`, que es lo que corre Netlify, construye el
+sitio y después el editor dentro de `dist/admin`. Para usarlo en local, en
+[localhost:3333/admin](http://localhost:3333/admin):
 
 ```bash
-npm install -D sanity @sanity/vision styled-components
+npm --prefix sanity install
+npm run sanity
 ```
 
-Después crea el proyecto en [sanity.io/manage](https://sanity.io/manage) y
-copia el id a `.env` (a partir de `.env.example`) y a
-`SANITY_STUDIO_PROJECT_ID`:
+El sitio es estático: lo que se publica en Sanity aparece cuando Netlify vuelve
+a construirlo. Eso lo dispara un webhook de Sanity que llama a un build hook de
+Netlify.
 
-```bash
-npx sanity --cwd ./sanity dev
-```
+`SANITY_PROJECT_ID` está en `netlify.toml` y, en local, en `.env`. Si queda
+vacío, el sitio se construye con `src/data/fallback.js`. Ojo: basta con que haya
+un proyecto en Sanity para que deje de usarse la lista de respaldo entera.
 
 Documentos:
 

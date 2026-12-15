@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sanity": "sanity --cwd ./sanity"
+    "sanity": "npm --prefix sanity run dev",
+    "build:todo": "astro build && npm --prefix sanity ci && npm --prefix sanity run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

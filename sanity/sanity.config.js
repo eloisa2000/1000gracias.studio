@@ -2,10 +2,7 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemaTypes/index.js';
-
-// Reemplaza por el id del proyecto de Sanity (el mismo de SANITY_PROJECT_ID).
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '';
-const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
+import { projectId, dataset } from './proyecto.js';
 
 export default defineConfig({
   name: 'mil-gracias',

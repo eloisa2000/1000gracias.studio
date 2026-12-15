@@ -1,11 +1,22 @@
 [build]
-  command = "npm run build"
+  # El sitio y, después, el editor de Sanity dentro de dist/admin.
+  command = "npm run build:todo"
   publish = "dist"
 
 [build.environment]
   # Astro 5 pide Node 18.20.8+, 20.3+ o 22+. Fijarlo evita que un cambio de
   # versión por defecto en Netlify rompa el build sin que nadie tocara nada.
   NODE_VERSION = "22"
+  # De dónde lee el contenido. No son secretos: el id viaja en cada imagen.
+  SANITY_PROJECT_ID = "mrblor3d"
+  SANITY_DATASET = "production"
+
+# El editor es una sola página que maneja sus propias rutas: /admin/lo-que-sea
+# tiene que abrir esa página. Los archivos que sí existen se sirven igual.
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
 
 # Todo lo que Astro mete en /_astro/ lleva un hash en el nombre: si cambia el
 # contenido, cambia el nombre. Así que se puede cachear para siempre.
